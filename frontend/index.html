@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Notes App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Student Notes App</h1>
+
+    <nav>
+      <a href="index.html">Trang chủ</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <h2>Thêm ghi chú</h2>
+    <input type="text" id="title" placeholder="Nhập tiêu đề" />
+    <textarea id="content" placeholder="Nhập nội dung"></textarea>
+    <button onclick="addNote()">Thêm ghi chú</button>
+
+    <h2>Danh sách ghi chú</h2>
+    <div id="notes"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
