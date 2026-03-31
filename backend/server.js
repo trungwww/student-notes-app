@@ -11,19 +11,19 @@ app.use(express.json());
 
 const PORT = process.env.PORT || 5000;
 
-const db = mysql.createConnection({
+const dbConfig = {
   host: process.env.DB_HOST,
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
-});
+  charset: "utf8mb4",
+};
 
-db.connect((err) => {
-  if (err) {
-    console.error("Database connection failed:", err.message);
-    return;
-  }
-  console.log("Connected to MySQL");
+const pool = mysql.createPool({
+  ...dbConfig,
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0,
 });
 
 app.get("/health", (req, res) => {
@@ -41,8 +41,9 @@ app.get("/about", (req, res) => {
 
 app.get("/api/notes", (req, res) => {
   const sql = "SELECT * FROM notes ORDER BY id DESC";
-  db.query(sql, (err, results) => {
+  pool.query(sql, (err, results) => {
     if (err) {
+      console.error("GET /api/notes error:", err.message);
       return res.status(500).json({ error: err.message });
     }
     res.json(results);
@@ -57,8 +58,9 @@ app.post("/api/notes", (req, res) => {
   }
 
   const sql = "INSERT INTO notes (title, content) VALUES (?, ?)";
-  db.query(sql, [title, content], (err, result) => {
+  pool.query(sql, [title, content], (err, result) => {
     if (err) {
+      console.error("POST /api/notes error:", err.message);
       return res.status(500).json({ error: err.message });
     }
 
@@ -67,6 +69,15 @@ app.post("/api/notes", (req, res) => {
       id: result.insertId,
     });
   });
+});
+
+pool.getConnection((err, connection) => {
+  if (err) {
+    console.error("Initial database connection failed:", err.message);
+  } else {
+    console.log("Connected to MySQL");
+    connection.release();
+  }
 });
 
 app.listen(PORT, () => {

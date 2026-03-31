@@ -1,4 +1,7 @@
-CREATE DATABASE IF NOT EXISTS student_notes;
+CREATE DATABASE IF NOT EXISTS student_notes
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
 USE student_notes;
 
 CREATE TABLE IF NOT EXISTS notes (
@@ -6,7 +9,7 @@ CREATE TABLE IF NOT EXISTS notes (
   title VARCHAR(255) NOT NULL,
   content TEXT NOT NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 INSERT INTO notes (title, content)
-VALUES ('Ghi chú đầu tiên', 'Đây là dữ liệu mẫu từ database');
+VALUES ('Ghi chu dau tien', 'Day la du lieu mau tu database');
